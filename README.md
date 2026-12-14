@@ -189,6 +189,9 @@ npm test            # unit tests (Vitest)
 npm run lint
 npm run typecheck
 npm run build       # library into dist/
+npm run build:demo  # demo into demo-dist/
 ```
+
+The demo uses relative paths, so the contents of `demo-dist/` can be uploaded to any folder.
 
 [Examples](https://test1.sirv.com/sergey/sirvjs-vue/index.html)
