@@ -2,7 +2,7 @@
     <h2>Vue components for Sirv.js</h2>
 
     
-    <p>Iinstall</p>
+    <p>Install</p>
     <div class="wrapper">
         <pre class="prettyprint lang-javascript">
 npm install --save @sirv/sirvjs-vue
@@ -62,6 +62,9 @@ createApp(App)
         <router-link to="/example6">
             <div><span>Events, API</span></div>
         </router-link>
+        <router-link to="/example9">
+            <div><span>Reactive slides</span></div>
+        </router-link>
     </div>
     <p>Lazy image examples</p>
     <div class="example-container">
@@ -76,11 +79,9 @@ createApp(App)
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import prettify from '../mixins/prettify';
 
 export default defineComponent({
-    name: 'MainPage',
-    mixins: [prettify]
+    name: 'MainPage'
 });
 </script>
 

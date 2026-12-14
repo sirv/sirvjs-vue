@@ -3,28 +3,28 @@
     <div class="example">
         <div class="tool">
             <sirv-media-viewer>
-                <div data-src="https://demo.sirv.com/demo/snug/teal-b-throw.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/teal.spin"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/unpacked.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-build.mp4"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/teal-shadow.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/teal-b-cushions.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-00.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-01.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-02.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-03.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/stuffing.mp4"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/selfie.mp4"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/beer.mp4"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-04.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-05.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-06.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-07.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-08.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-09.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-10.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-11.jpg" data-type="zoom"></div>
-                <div data-src="https://demo.sirv.com/model.glb"></div>
+                <div data-src="https://demo.sirv.com/demo/snug/teal-b-throw.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/teal.spin" />
+                <div data-src="https://demo.sirv.com/demo/snug/unpacked.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-build.mp4" />
+                <div data-src="https://demo.sirv.com/demo/snug/teal-shadow.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/teal-b-cushions.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-00.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-01.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-02.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-03.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/stuffing.mp4" />
+                <div data-src="https://demo.sirv.com/demo/snug/selfie.mp4" />
+                <div data-src="https://demo.sirv.com/demo/snug/beer.mp4" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-04.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-05.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-06.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-07.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-08.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-09.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-10.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/demo/snug/sofa-detail-11.jpg" data-type="zoom" />
+                <div data-src="https://demo.sirv.com/model.glb" />
             </sirv-media-viewer>
         </div>
         <div class="code"><div class="wrapper">
@@ -63,11 +63,9 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import prettify from '../mixins/prettify';
 
 export default defineComponent({
-    name: 'ExamplePage2',
-    mixins: [prettify]
+    name: 'ExamplePage2'
 });
 </script>
 

@@ -18,8 +18,7 @@
                         }
                     }
                 }]"
-            >
-            </sirv-media-viewer>
+            />
         </div>
         <div class="code"><div class="wrapper">
     <pre class="prettyprint lang-html">
@@ -32,7 +31,7 @@
     'https://demo.sirv.com/demo/snug/unpacked.jpg',
     {
         src: 'https://demo.sirv.com/demo/snug/teal-shadow.jpg',
-        options: {
+        dataOptions: {
             mode: 'deep',
             map: {
                 enable: true
@@ -68,28 +67,30 @@
         <p>
             <ul>
                 <li><pre class="string">id</pre> - Slide id [String]</li>
-                <li><pre class="string">src</pre> - Source [String]</li>
-                <li><pre class="string">dataOptions</pre> - Local slide options [Object]</li>
-                <li><pre class="string">type</pre> - Type of slide [String]. The available props are: <pre class="string">spin, zoom, image, 'youtube', 'vimeo', 'video', 'html'</pre></li>
+                <li><pre class="string">src</pre> - Source URL, or HTML for <pre class="string">html</pre> slides [String]</li>
+                <li><pre class="string">type</pre> - <pre class="string">zoom</pre> (default for images), <pre class="string">image</pre>, <pre class="string">static</pre>, <pre class="string">html</pre>. Spins, videos, YouTube, Vimeo and 3D models are detected from the URL</li>
+                <li><pre class="string">dataOptions</pre> - Slide options [Object | String]</li>
+                <li><pre class="string">dataMobileOptions</pre> - Slide options for mobile devices [Object | String]</li>
                 <li><pre class="string">dataThumbnailImage</pre> - Custom thumbnail image [String]</li>
                 <li><pre class="string">dataThumbnailHtml</pre> - Custom thumbnail html [String]</li>
                 <li><pre class="string">dataDisabled</pre> - Disable slide [Boolean]</li>
                 <li><pre class="string">dataSwipeDisabled</pre> - Disable slide swipe [Boolean]</li>
-                <li><pre class="string">dataHiddenSelector</pre> - Hide selector [Boolean]</li>
-                <li><pre class="string">dataPinned</pre> - Pinned selector [String]. The available props are: <pre class="string">left, right</pre></li>
-                <li><pre class="string">staticImage</pre> - Static image [Boolean].</li>
+                <li><pre class="string">dataHiddenSelector</pre> - Hide thumbnail [Boolean]</li>
+                <li><pre class="string">dataPinned</pre> - Pin thumbnail: <pre class="string">start</pre> or <pre class="string">end</pre></li>
+                <li><pre class="string">dataGroup</pre> - Group name(s) [String | String[]]</li>
+                <li><pre class="string">dataHotspots</pre> - Hotspots [Object | Array | String]</li>
+                <li><pre class="string">dataIosSrc</pre> - <pre class="string">.usdz</pre> file for AR on iOS (3D models) [String]</li>
+                <li><pre class="string">title</pre>, <pre class="string">alt</pre>, <pre class="string">description</pre> - Slide texts [String]</li>
             </ul>
         </p>
-        <p>Additional inforamation about Sirv Media Viewer you can find <a href="https://sirv.com/help/articles/sirv-media-viewer/">here</a></p>
+        <p>Additional information about Sirv Media Viewer you can find <a href="https://sirv.com/help/articles/sirv-media-viewer/">here</a></p>
     </div>
 </template>
 <script lang="ts">
 import { defineComponent } from 'vue';
-import prettify from '../mixins/prettify';
 
 export default defineComponent({
-    name: 'ExamplePage3',
-    mixins: [prettify]
+    name: 'ExamplePage3'
 });
 </script>
 

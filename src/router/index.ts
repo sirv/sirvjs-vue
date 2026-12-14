@@ -2,7 +2,7 @@ import {
   createRouter,
   // createWebHistory,
   createWebHashHistory,
-  RouteRecordRaw
+  type RouteRecordRaw
 } from 'vue-router'
 
 import Main from '@/views/Main.vue';
@@ -14,6 +14,7 @@ import Example5 from '@/views/Example5.vue';
 import Example6 from '@/views/Example6.vue';
 import Example7 from '@/views/Example7.vue';
 import Example8 from '@/views/Example8.vue';
+import Example9 from '@/views/Example9.vue';
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -61,6 +62,11 @@ const routes: Array<RouteRecordRaw> = [
     name: 'example8',
     component: Example8
   },
+  {
+    path: '/example9',
+    name: 'example9',
+    component: Example9
+  },
 
   { path: '/:catchAll(.*)', redirect: '/' }
 
@@ -75,8 +81,8 @@ const routes: Array<RouteRecordRaw> = [
 ]
 
 const router = createRouter({
-  // history: createWebHistory(process.env.BASE_URL),
-  history: createWebHashHistory(process.env.BASE_URL),
+  // history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   routes
 })
 

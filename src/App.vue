@@ -1,16 +1,22 @@
 <template>
-    <button v-if="homeButton" v-on:click="home" class="btn">Home</button>
+    <button v-if="homeButton" class="btn" @click="home">Home</button>
     <div class="window">
         <div class="github-ribbon">
             <a target="_blank" href="https://github.com/sirv/sirvjs-vue">
                 <span>View on GitHub</span>
             </a>
         </div>
-        <router-view></router-view>
+        <router-view />
     </div>
 </template>
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent, nextTick } from 'vue';
+
+declare global {
+    interface Window {
+        PR?: { prettyPrint: () => void }
+    }
+}
 
 export default defineComponent({
     name: 'App',
@@ -18,6 +24,13 @@ export default defineComponent({
         homeButton() {
             return this.$route.name !== 'home';
         }
+    },
+    mounted() {
+        // Highlight the code samples of every page the router shows.
+        this.$router.afterEach(async () => {
+            await nextTick();
+            window.PR?.prettyPrint();
+        });
     },
     methods: {
         home() {
@@ -74,6 +87,12 @@ pre {
 }
 button.btn:hover {
     background: #20a0ff;
+}
+button.btn:disabled,
+button.btn:disabled:hover {
+    background: #c0c4cc;
+    box-shadow: none;
+    cursor: not-allowed;
 }
 .window {
     position: relative;

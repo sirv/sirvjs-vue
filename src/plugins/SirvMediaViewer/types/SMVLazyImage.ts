@@ -1,6 +1,1 @@
-interface SMVLazyImage {
-    isReady: () => boolean;
-    resize: () => boolean;
-}
-
-export default SMVLazyImage;
+export type { SMVLazyImage as default } from './SMVContent';
