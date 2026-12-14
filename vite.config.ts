@@ -7,6 +7,10 @@ const src = fileURLToPath(new URL('./src', import.meta.url));
 
 export default defineConfig(({ mode }) => ({
     plugins: [vue()],
+    // Relative paths, so the demo works from any folder (e.g. test1.sirv.com/sergey/sirvjs-vue/).
+    base: './',
+    // The favicon is imported from src/assets; public/ is not used.
+    publicDir: false,
     resolve: {
         alias: { '@': src }
     },
@@ -14,7 +18,6 @@ export default defineConfig(({ mode }) => ({
     build: mode === 'lib'
         ? {
             outDir: 'dist',
-            copyPublicDir: false,
             emptyOutDir: true,
             sourcemap: true,
             lib: {
