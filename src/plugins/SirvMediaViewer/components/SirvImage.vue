@@ -1,91 +1,60 @@
 <template>
-    <div class="Sirv"
+    <div
         v-if="dataBgSrc"
-        :data-options="stringOptions"
-        :id="id"
+        :id="imageId"
+        ref="root"
+        :key="config"
+        class="Sirv"
         :data-bg-src="dataBgSrc"
-    >
-    </div>
+        :data-options="imageOptions"
+    />
     <img
         v-else
+        :id="imageId"
+        ref="root"
+        :key="config"
         class="Sirv"
-        :id="id"
-        :data-src="dataSrc"
-        :data-options="stringOptions"
-    />
+        :data-src="dataSrc || null"
+        :data-options="imageOptions"
+        :alt="alt"
+    >
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue';
-import ots from '../utils/optionsToString';
-import { LazyImageOptions } from '../types/SMVOptions';
-import SMV from '../types/SMV';
+<script setup lang="ts">
+import { computed, useId, useTemplateRef } from 'vue';
+import { startsBySirv, withAutostartOff } from '../utils/options';
+import { useSirvInstance } from '../useSirvInstance';
+import type { LazyImageOptions } from '../types/SMVOptions';
 
-declare global {
-    interface Window {
-        Sirv: SMV
-    }
-}
+defineOptions({ name: 'SirvImage' });
 
-export default defineComponent({
-    name: 'SirvImage',
-    inheritAttrs: true,
-    props: {
-        options: {
-            type: Object,
-            default() { return { autostart: 'off' }; }
-        },
-
-        dataBgSrc: {
-            type: String,
-            default: null
-        },
-
-        dataSrc: {
-            type: String,
-            default() {
-                return null;
-            }
-        },
-
-        id: {
-            type: String,
-            default() { return 'vue-viewer-' + (+new Date()); }
-        }
-    },
-
-    created() {
-        // this.lazyImage = this.dataSrc && isImage(this.dataSrc) || this.dataBgSrc;
-    },
-
-    // eslint-disable-next-line @typescript-eslint/no-empty-function
-    setup() {},
-
-    computed: {
-        stringOptions () {
-            let opt: LazyImageOptions = this.options;
-
-            if (!opt.autostart) {
-                opt.autostart = 'off';
-            }
-
-            return ots(opt);
-        }
-    },
-
-    mounted() {
-        if (window.Sirv) {
-            window.Sirv.lazyimage.start(`#${this.id}`);
-        }
-    },
-
-    beforeUnmount() {
-        if (window.Sirv) {
-            window.Sirv.lazyimage.stop(`#${this.id}`);
-        }
-    }
+const props = withDefaults(defineProps<{
+    /** Lazy image options, as an object or a `data-options` string. */
+    options?: LazyImageOptions | string
+    /** Same as `options`; lets `data-options="..."` keep working as an attribute. */
+    dataOptions?: LazyImageOptions | string
+    /** Image URL for a background image. Overrides `dataSrc`. */
+    dataBgSrc?: string
+    dataSrc?: string
+    alt?: string
+    id?: string
+}>(), {
+    options: undefined,
+    dataOptions: undefined,
+    dataBgSrc: undefined,
+    dataSrc: undefined,
+    alt: undefined,
+    id: undefined
 });
-</script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
-<!-- <style scoped></style> -->
+const autoId = `sirv-image-${useId()}`;
+const imageId = computed(() => props.id || autoId);
+
+const imageOptions = computed(() => withAutostartOff(props.options as any, props.dataOptions as any));
+
+const config = computed(() => JSON.stringify([imageId.value, props.dataBgSrc, props.dataSrc, imageOptions.value]));
+
+const root = useTemplateRef<HTMLElement>('root');
+
+useSirvInstance('lazyimage', root, () => config.value, () => !startsBySirv(imageOptions.value));
+</script>

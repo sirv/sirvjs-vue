@@ -2,7 +2,7 @@
     <p>Lazy image</p>
     <div class="example">
         <div class="tool">
-            <sirv-image data-src="https://demo.sirv.com/demo/snug/teal-b-throw.jpg"></sirv-image>
+            <sirv-image data-src="https://demo.sirv.com/demo/snug/teal-b-throw.jpg" />
         </div>
         <div class="code"><div class="wrapper">
     <pre class="prettyprint lang-html">
@@ -17,11 +17,9 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import prettify from '../mixins/prettify';
 
 export default defineComponent({
-    name: 'ExamplePage7',
-    mixins: [prettify]
+    name: 'ExamplePage7'
 });
 </script>
 

@@ -3,9 +3,9 @@
     <div class="example">
         <div class="tool">
             <sirv-media-viewer data-options="fullscreen.enable:false;">
-                <img data-src="https://demo.sirv.com/demo/snug/teal-b-throw.jpg" />
-                <div data-type="zoom" data-src="https://demo.sirv.com/demo/snug/unpacked.jpg"></div>
-                <div data-type="zoom" data-src="https://demo.sirv.com/demo/snug/teal-shadow.jpg" data-options="mode: deep; map.enable: true;"></div>
+                <img data-src="https://demo.sirv.com/demo/snug/teal-b-throw.jpg">
+                <div data-type="zoom" data-src="https://demo.sirv.com/demo/snug/unpacked.jpg" />
+                <div data-type="zoom" data-src="https://demo.sirv.com/demo/snug/teal-shadow.jpg" data-options="mode: deep; map.enable: true;" />
             </sirv-media-viewer>
         </div>
         <div class="code"><div class="wrapper">
@@ -21,17 +21,15 @@
     <div class="description">
         <p><pre class="string">data-options="fullscreen.enable:false;"</pre> it is a common way to use local Sirv Media Viewer <a href="https://sirv.com/help/articles/sirv-media-viewer/">options</a></p>
         <p>Slides are added using html and properties are added using attributes</p>
-        <p>Additional inforamation you can find in <a href="https://sirv.com/help/articles/sirv-media-viewer/">documentation</a></p>
+        <p>Additional information you can find in <a href="https://sirv.com/help/articles/sirv-media-viewer/">documentation</a></p>
     </div>
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import prettify from '../mixins/prettify';
 
 export default defineComponent({
-    name: 'ExamplePage4',
-    mixins: [prettify]
+    name: 'ExamplePage4'
 });
 </script>
 

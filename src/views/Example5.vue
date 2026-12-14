@@ -2,7 +2,7 @@
     <p>Smart gallery</p>
     <div class="example">
         <div class="tool">
-            <sirv-media-viewer data-src="https://demo.sirv.com/Examples/b74317.view"></sirv-media-viewer>
+            <sirv-media-viewer data-src="https://demo.sirv.com/Examples/b74317.view" />
         </div>
         <div class="code"><div class="wrapper">
     <pre class="prettyprint lang-html">
@@ -17,11 +17,9 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import prettify from '../mixins/prettify';
 
 export default defineComponent({
-    name: 'ExamplePage5',
-    mixins: [prettify]
+    name: 'ExamplePage5'
 });
 </script>
 

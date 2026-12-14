@@ -27,8 +27,7 @@
                     'https://demo.sirv.com/demo/snug/sofa-detail-11.jpg',
                     'https://demo.sirv.com/model.glb'
                 ]"
-            >
-            </sirv-media-viewer>
+            />
         </div>
         <div class="code"><div class="wrapper">
     <pre class="prettyprint lang-html">
@@ -68,11 +67,9 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import prettify from '../mixins/prettify';
 
 export default defineComponent({
-    name: 'ExamplePage1',
-    mixins: [prettify]
+    name: 'ExamplePage1'
 });
 </script>
 

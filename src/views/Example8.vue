@@ -2,7 +2,7 @@
     <p>Lazy image as background</p>
     <div class="example">
         <div class="tool">
-            <sirv-image data-bg-src="https://demo.sirv.com/demo/snug/teal-b-throw.jpg" style="width: 100%; height: 500px; border: 1px solid; background-size: cover !important;"></sirv-image>
+            <sirv-image data-bg-src="https://demo.sirv.com/demo/snug/teal-b-throw.jpg" style="width: 100%; height: 500px; border: 1px solid; background-size: cover !important;" />
         </div>
         <div class="code"><div class="wrapper">
     <pre class="prettyprint lang-html">
@@ -21,11 +21,9 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import prettify from '../mixins/prettify';
 
 export default defineComponent({
-    name: 'ExamplePage8',
-    mixins: [prettify]
+    name: 'ExamplePage8'
 });
 </script>
 

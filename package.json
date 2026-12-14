@@ -1,19 +1,38 @@
 {
   "name": "@sirv/sirvjs-vue",
-  "version": "1.0.9",
+  "version": "2.0.0",
   "description": "Vue components for Sirv.js",
   "author": "Sirv <support@sirv.com>",
   "homepage": "https://sirv.com",
+  "type": "module",
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build --target lib --name index src/plugins/SirvMediaViewer/index.ts && tsc --emitDeclarationOnly",
-    "build:demo": "vue-cli-service build",
-    "test": "vue-cli-service test:unit",
-    "lint": "vue-cli-service lint",
-    "prepare": "npm run build"
+    "dev": "vite",
+    "build": "vite build --mode lib && vue-tsc -p tsconfig.lib.json",
+    "build:demo": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint .",
+    "prepack": "npm run build"
   },
-  "main": "dist/index.umd.js",
-  "types": "dist/index.umd.d.ts",
+  "main": "./dist/index.umd.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "unpkg": "./dist/index.umd.cjs",
+  "jsdelivr": "./dist/index.umd.cjs",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.umd.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
   "keywords": [
     "front-end",
     "web",
@@ -26,31 +45,29 @@
     "vue-js-sirv-viewer",
     "vue-viewer"
   ],
-  "dependencies": {
-    "core-js": "^3.8.3",
-    "load-script2": "^2.0.6",
-    "vue": "^3.2.13",
-    "vue-router": "^4.0.3"
+  "peerDependencies": {
+    "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@types/jest": "^27.0.1",
-    "@typescript-eslint/eslint-plugin": "^5.4.0",
-    "@typescript-eslint/parser": "^5.4.0",
-    "@vue/cli-plugin-babel": "~5.0.0",
-    "@vue/cli-plugin-eslint": "~5.0.0",
-    "@vue/cli-plugin-router": "~5.0.0",
-    "@vue/cli-plugin-typescript": "~5.0.0",
-    "@vue/cli-plugin-unit-jest": "~5.0.0",
-    "@vue/cli-service": "~5.0.0",
-    "@vue/eslint-config-typescript": "^9.1.0",
-    "@vue/test-utils": "^2.0.0-0",
-    "@vue/vue3-jest": "^27.0.0-alpha.1",
-    "babel-jest": "^27.0.6",
-    "eslint": "^7.32.0",
-    "eslint-plugin-vue": "^8.0.3",
-    "jest": "^27.0.5",
-    "ts-jest": "^27.0.4",
-    "typescript": "~4.5.5"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "@vue/test-utils": "^2.6.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.3.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1",
+    "vue-tsc": "^3.4.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   },
   "bugs": {
     "url": "https://github.com/sirv/sirvjs-vue/issues"
@@ -58,9 +75,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sirv/sirvjs-vue.git"
+    "url": "git+https://github.com/sirv/sirvjs-vue.git"
   },
-  "files": [
-    "dist/**/*"
-  ]
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
+  }
 }
